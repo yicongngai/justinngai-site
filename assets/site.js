@@ -41,7 +41,7 @@ if (form) {
       card.hidden = !match; if (match) count++;
       const context = card.querySelector('[data-match-context]'), amenity = school || station || lineStation || queryAmenity;
       context.hidden = !amenity;
-      context.textContent = amenity ? `${amenity.name} · approx. ${Math.round(amenity.distance)} m${amenity.statusLabel ? ' · ' + amenity.statusLabel : ''}` : '';
+      context.textContent = amenity ? `${amenity.name} · ${amenity.walk || 'approx. ' + Math.round(amenity.distance) + ' m'}${amenity.statusLabel ? ' · ' + amenity.statusLabel : ''}` : '';
     }
     result.textContent = `${count} ${count === 1 ? 'project' : 'projects'}`;
     document.querySelector('.empty-state').hidden = count !== 0;
